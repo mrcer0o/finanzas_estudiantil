@@ -102,7 +102,12 @@ class _TransactionFormSheetState extends ConsumerState<TransactionFormSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final categories = ref.watch(categoriesProvider).value ?? const [];
+    final all = ref.watch(categoriesProvider).value ?? const [];
+    final isIncome = _type == TransactionType.income;
+    // "Ingresos" es la categoría de los ingresos; los gastos usan las demás.
+    final categories =
+        all.where((c) => (c.name == 'Ingresos') == isIncome).toList();
+
     return Padding(
       padding: EdgeInsets.fromLTRB(
           16, 16, 16, 16 + MediaQuery.of(context).viewInsets.bottom),
@@ -128,7 +133,16 @@ class _TransactionFormSheetState extends ConsumerState<TransactionFormSheet> {
                       value: TransactionType.income, label: Text('Ingreso')),
                 ],
                 selected: {_type},
-                onSelectionChanged: (s) => setState(() => _type = s.first),
+                onSelectionChanged: (s) => setState(() {
+                  _type = s.first;
+                  _error = null;
+                  final incomeId = all
+                      .where((c) => c.name == 'Ingresos')
+                      .map((c) => c.id)
+                      .firstOrNull;
+                  _categoryId =
+                      _type == TransactionType.income ? incomeId : null;
+                }),
               ),
               const SizedBox(height: 16),
               TextFormField(
