@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'core/theme/app_theme.dart';
-import 'features/transactions/presentation/transactions_screen.dart';
+import 'routing/home_shell.dart';
 // import 'routing/app_router.dart'; // temporalmente desactivado
 
 Future<void> main() async {
@@ -21,7 +21,7 @@ class FinanzasApp extends StatelessWidget {
       title: 'Finanzas Estudiantil',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const TransactionsScreen(),
+      home: const HomeShell(),
     );
   }
 }
